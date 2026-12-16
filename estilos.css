@@ -1,0 +1,402 @@
+/* Paleta y estilos generales */
+:root {
+    --azul: #193b65;
+    --medio: #528dce;
+    --rosa: #d96698;
+    --claro: #f8dce9;
+    --fondo: #f5f8fc
+}
+* {
+    box-sizing: border-box
+}
+html {
+    scroll-behavior: smooth
+}
+body {
+    margin: 0;
+    font-family: Arial,sans-serif;
+    color: var(--azul);
+    background: var(--fondo)
+}
+button,input,select {
+    font: inherit
+}
+button,a,input,select {
+    outline-offset: 4px
+}
+button {
+    cursor: pointer
+}
+a {
+    color: inherit;
+    text-decoration: none
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 4%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    box-shadow: 0 2px 12px #193b6515
+}
+.marca {
+    font-size: 24px;
+    font-weight: 900;
+    white-space: nowrap
+}
+.marca span {
+    color: var(--rosa)
+}
+nav,.acciones {
+    display: flex;
+    gap: 16px;
+    align-items: center
+}
+nav a {
+    font-size: 14px;
+    font-weight: bold
+}
+nav a:hover {
+    color: var(--rosa)
+}
+button,.boton {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--azul);
+    color: white;
+    font-weight: bold
+}
+.boton {
+    display: inline-block;
+    background: var(--rosa);
+    color: #172b48
+}
+.boton:hover,button:hover {
+    filter: brightness(.94)
+}
+#menu {
+    display: none
+}
+.portada {
+    padding: 20px 4% 0
+}
+#carrusel {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--azul)
+}
+.diapositiva,.velo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: cover
+}
+.velo {
+    background: linear-gradient(90deg,#102a4ce8,#102a4c22)
+}
+.mensaje {
+    position: absolute;
+    left: 9%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    max-width: 65%
+}
+.mensaje h1 {
+    font-size: clamp(32px,5vw,65px);
+    margin: 14px 0;
+    line-height: 1.05
+}
+.mensaje p {
+    font-size: 18px;
+    line-height: 1.5
+}
+small {
+    letter-spacing: 1.5px;
+    font-weight: bold
+}
+.flecha {
+    position: absolute;
+    top: 48%;
+    background: #193b65aa
+}
+.anterior {
+    left: 8px
+}
+.siguiente {
+    right: 8px
+}
+#puntos {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px
+}
+#puntos button {
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: #ffffff66
+}
+#puntos .activo {
+    background: white
+}
+#pausa {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    font-size: 12px
+}
+.ventajas {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 24px 4%;
+    font-weight: bold;
+    background: linear-gradient(90deg,#dceafa,var(--claro));
+    margin-top: 20px
+}
+.seccion {
+    padding: 55px 6%;
+    scroll-margin-top: 100px
+}
+.seccion h2 {
+    font-size: 34px;
+    margin: 10px 0
+}
+.seccion small {
+    color: #a63e70
+}
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    margin: 28px 0
+}
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: bold
+}
+input,select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b9c9dc;
+    border-radius: 8px;
+    background: white;
+    color: var(--azul)
+}
+.productos {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px
+}
+.producto {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #193b6512;
+    transition: transform .25s
+}
+.producto:hover {
+    transform: translateY(-5px)
+}
+.producto img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background: #e4edf8
+}
+.detalle {
+    padding: 18px
+}
+.detalle h3 {
+    margin: 8px 0
+}
+.detalle p {
+    font-size: 14px
+}
+.detalle button {
+    width: 100%;
+    margin-top: 12px
+}
+.precio {
+    font-size: 22px;
+    font-weight: bold
+}
+.contacto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    background: #e5eef9;
+    align-items: center
+}
+.contacto iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 16px
+}
+footer {
+    text-align: center;
+    background: var(--azul);
+    color: white;
+    padding: 32px
+}
+dialog {
+    border: 0;
+    border-radius: 18px;
+    padding: 30px;
+    width: min(92%,460px);
+    color: var(--azul);
+    max-height: 85vh;
+    overflow: auto
+}
+dialog::backdrop {
+    background: #102a4caa
+}
+dialog label {
+    margin: 16px 0
+}
+.cerrar {
+    float: right;
+    padding: 5px 12px
+}
+#error {
+    color: #a32648
+}
+#notificacion {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10;
+    background: var(--azul);
+    color: white;
+    padding: 16px;
+    border-radius: 10px
+}
+.fila-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0
+}
+.fila-carrito button {
+    padding: 8px
+}
+
+/* Adaptación a pantallas y preferencias */
+@media(max-width:1050px) {
+    header {
+        flex-wrap: wrap
+    }
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center
+    }
+    .productos {
+        grid-template-columns: repeat(3,1fr)
+    }
+}
+
+/* Adaptación a pantallas y preferencias */
+@media(max-width:700px) {
+    header {
+        gap: 10px;
+        padding: 12px
+    }
+    .marca {
+        font-size: 18px
+    }
+    #menu {
+        display: block
+    }
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch
+    }
+    nav a {
+        padding: 8px
+    }
+    .acciones button {
+        font-size: 12px;
+        padding: 9px
+    }
+    .acciones {
+        gap: 5px
+    }
+    #carrusel {
+        height: 400px
+    }
+    .mensaje {
+        left: 13%;
+        max-width: 74%
+    }
+    .mensaje p {
+        font-size: 15px
+    }
+    .flecha {
+        padding: 8px
+    }
+    .ventajas {
+        flex-wrap: wrap;
+        font-size: 13px
+    }
+    .filtros,.productos {
+        grid-template-columns: repeat(2,minmax(0,1fr))
+    }
+    .producto img {
+        height: 220px
+    }
+    .detalle {
+        padding: 12px
+    }
+    .contacto {
+        grid-template-columns: 1fr
+    }
+    .seccion {
+        padding: 35px 4%
+    }
+    .seccion h2 {
+        font-size: 27px
+    }
+    #pausa {
+        font-size: 10px;
+        bottom: 45px
+    }
+}
+
+/* Adaptación a pantallas y preferencias */
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+    * {
+        transition: none!important
+    }
+}
+[hidden] {
+    display: none!important
+}
+.diapositiva:not(:first-child) {
+    object-fit: contain;
+    background: #193b65
+}

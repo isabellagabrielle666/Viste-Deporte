@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <title>
+            Viste Deporte | Ropa deportiva
+        </title>
+        <link href="estilos.css" rel="stylesheet"/>
+        <script defer="" src="https://code.jquery.com/jquery-3.7.1.min.js">
+        </script>
+        <script defer="" src="script.js">
+        </script>
+    </head>
+    <body>
+        <header>
+            <a class="marca" href="#inicio">
+                VISTE
+                <span>
+                    DEPORTE
+                </span>
+            </a>
+            <button aria-expanded="false" aria-label="Abrir menú" id="menu">
+                ☰
+            </button>
+            <nav id="navegacion">
+                <a href="#inicio">
+                    Inicio
+                </a>
+                <a data-grupo="Hombres" href="#catalogo">
+                    Hombres
+                </a>
+                <a data-grupo="Mujeres" href="#catalogo">
+                    Mujeres
+                </a>
+                <a data-grupo="Niños" href="#catalogo">
+                    Niños
+                </a>
+                <a data-grupo="Niñas" href="#catalogo">
+                    Niñas
+                </a>
+                <a href="#contacto">
+                    Contacto
+                </a>
+            </nav>
+            <div class="acciones">
+                <button id="sesion">
+                    Iniciar sesión
+                </button>
+                <button id="ver-carrito">
+                    🛒
+                    <span id="cantidad">
+                        0
+                    </span>
+                </button>
+            </div>
+        </header>
+        <main>
+            <section class="portada" id="inicio">
+                <div aria-label="Colecciones deportivas" id="carrusel">
+                    <img alt="Muévete a tu manera" class="diapositiva" data-titulo="Muévete a tu manera" src="imagenes/9.png"/>
+                    <img alt="Fuerza en cada paso" class="diapositiva" data-titulo="Fuerza en cada paso" hidden="" src="imagenes/5.png"/>
+                    <img alt="Comodidad sin límites" class="diapositiva" data-titulo="Comodidad sin límites" hidden="" src="imagenes/6.png"/>
+                    <img alt="Pequeños grandes deportistas" class="diapositiva" data-titulo="Pequeños grandes deportistas" hidden="" src="imagenes/7.png"/>
+                    <img alt="El deporte nos une" class="diapositiva" data-titulo="El deporte nos une" hidden="" src="imagenes/1.png"/>
+                    <div class="velo">
+                    </div>
+                    <div class="mensaje">
+                        <small>
+                            ROPA DEPORTIVA PARA TODOS
+                        </small>
+                        <h1 id="titulo">
+                            Muévete a tu manera
+                        </h1>
+                        <p id="subtitulo">
+                            Descubre ropa deportiva para toda la familia.
+                        </p>
+                        <a class="boton" data-grupo="Todos" href="#catalogo">
+                            Explorar colección
+                        </a>
+                    </div>
+                    <button aria-label="Imagen anterior" class="flecha anterior" id="anterior">
+                        ❮
+                    </button>
+                    <button aria-label="Imagen siguiente" class="flecha siguiente" id="siguiente">
+                        ❯
+                    </button>
+                    <div id="puntos">
+                    </div>
+                    <button id="pausa">
+                        Pausar carrusel
+                    </button>
+                </div>
+            </section>
+            <section class="ventajas">
+                <span>
+                    ☼ Comodidad para todos
+                </span>
+                <span>
+                    ☼ Estilo en movimiento
+                </span>
+                <span>
+                    ☼ Atención personalizada
+                </span>
+            </section>
+            <section class="seccion" id="catalogo">
+                <small>
+                    ENCUENTRA TU ESTILO
+                </small>
+                <h2>
+                    Explora nuestra colección
+                </h2>
+                <p>
+                    Prendas para cada edad, actividad y momento.
+                </p>
+                <div class="filtros">
+                    <label>
+                        Género y edad
+                        <select id="grupo">
+                            <option>
+                                Todos
+                            </option>
+                            <option>
+                                Hombres
+                            </option>
+                            <option>
+                                Mujeres
+                            </option>
+                            <option>
+                                Niños
+                            </option>
+                            <option>
+                                Niñas
+                            </option>
+                        </select>
+                    </label>
+                    <label>
+                        Tipo de prenda
+                        <select id="tipo">
+                            <option>
+                                Todos
+                            </option>
+                            <option>
+                                Polo
+                            </option>
+                            <option>
+                                Pantalón
+                            </option>
+                            <option>
+                                Buzo
+                            </option>
+                            <option>
+                                Short
+                            </option>
+                            <option>
+                                Legging
+                            </option>
+                        </select>
+                    </label>
+                    <label>
+                        Uso
+                        <select id="uso">
+                            <option>
+                                Todos
+                            </option>
+                            <option>
+                                Entrenamiento
+                            </option>
+                            <option>
+                                Uso diario
+                            </option>
+                        </select>
+                    </label>
+                    <label>
+                        Buscar
+                        <input id="buscar" placeholder="Nombre de la prenda"/>
+                    </label>
+                </div>
+                <p aria-live="polite" id="resultados">
+                </p>
+                <div class="productos" id="productos">
+                    <article class="producto" data-grupo-producto="Hombres" data-id="6" data-precio="79.90" data-tipo="Buzo" data-uso="Uso diario">
+                        <img alt="Buzo deportivo negro" loading="lazy" src="imagenes/1.png"/>
+                        <div class="detalle">
+                            <small>
+                                Hombres · Uso diario
+                            </small>
+                            <h3>
+                                Buzo deportivo negro
+                            </h3>
+                            <div class="precio">
+                                S/ 79.90
+                            </div>
+                            <button data-agregar="6">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                    <article class="producto" data-grupo-producto="Mujeres" data-id="21" data-precio="89.90" data-tipo="Buzo" data-uso="Uso diario">
+                        <img alt="Buzo deportivo blanco" loading="lazy" src="imagenes/8.png"/>
+                        <div class="detalle">
+                            <small>
+                                Mujeres · Uso diario
+                            </small>
+                            <h3>
+                                Buzo deportivo blanco
+                            </h3>
+                            <div class="precio">
+                                S/ 89.90
+                            </div>
+                            <button data-agregar="21">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                    <article class="producto" data-grupo-producto="Niños" data-id="0" data-precio="59.90" data-tipo="Buzo" data-uso="Uso diario">
+                        <img alt="Buzo deportivo rojo" loading="lazy" src="imagenes/6.png"/>
+                        <div class="detalle">
+                            <small>
+                                Niños · Uso diario
+                            </small>
+                            <h3>
+                                Buzo deportivo rojo
+                            </h3>
+                            <div class="precio">
+                                S/ 59.90
+                            </div>
+                            <button data-agregar="0">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                    <article class="producto" data-grupo-producto="Niñas" data-id="18" data-precio="59.90" data-tipo="Buzo" data-uso="Uso diario">
+                        <img alt="Buzo deportivo tricolor" loading="lazy" src="imagenes/7.png"/>
+                        <div class="detalle">
+                            <small>
+                                Niñas · Uso diario
+                            </small>
+                            <h3>
+                                Buzo deportivo tricolor
+                            </h3>
+                            <div class="precio">
+                                S/ 59.90
+                            </div>
+                            <button data-agregar="18">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                    <article class="producto" data-grupo-producto="Hombres" data-id="17" data-precio="49.90" data-tipo="Short" data-uso="Entrenamiento">
+                        <img alt="Short deportivo negro" loading="lazy" src="imagenes/2.png"/>
+                        <div class="detalle">
+                            <small>
+                                Hombres · Entrenamiento
+                            </small>
+                            <h3>
+                                Short deportivo azul
+                            </h3>
+                            <div class="precio">
+                                S/ 49.90
+                            </div>
+                            <button data-agregar="17">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                    <article class="producto" data-grupo-producto="Mujeres" data-id="19" data-precio="69.90" data-tipo="Legging" data-uso="Entrenamiento">
+                        <img alt="Legging deportivo blanco" loading="lazy" src="imagenes/4.png"/>
+                        <div class="detalle">
+                            <small>
+                                Mujeres · Entrenamiento
+                            </small>
+                            <h3>
+                                Legging deportivo azul
+                            </h3>
+                            <div class="precio">
+                                S/ 69.90
+                            </div>
+                            <button data-agregar="19">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                    <article class="producto" data-grupo-producto="Niñas" data-id="4" data-precio="59.90" data-tipo="Buzo" data-uso="Entrenamiento">
+                        <img alt="Buzo deportivo azul y rosado" loading="lazy" src="imagenes/7.png"/>
+                        <div class="detalle">
+                            <small>
+                                Niñas · Entrenamiento
+                            </small>
+                            <h3>
+                                Buzo deportivo tricolor
+                            </h3>
+                            <div class="precio">
+                                S/ 99.90
+                            </div>
+                            <button data-agregar="4">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                    <article class="producto" data-grupo-producto="Niños" data-id="5" data-precio="59.90" data-tipo="Buzo" data-uso="Entrenamiento">
+                        <img alt="Buzo deportivo azul" loading="lazy" src="imagenes/6.png"/>
+                        <div class="detalle">
+                            <small>
+                                Niños · Entrenamiento
+                            </small>
+                            <h3>
+                                Buzo deportivo rojo
+                            </h3>
+                            <div class="precio">
+                                S/ 99.90
+                            </div>
+                            <button data-agregar="5">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section class="seccion contacto" id="contacto">
+                <div>
+                    <small>
+                        ESTAMOS PARA TI
+                    </small>
+                    <h2>
+                        Visítanos
+                    </h2>
+                    <p>
+                        Av. Universitaria Norte N.° 5175, Urb. Industrial Molitalia, Los Olivos, Lima, Perú.
+                    </p>
+                    <p>
+                        Consulta disponibilidad, tallas y pedidos por WhatsApp.
+                    </p>
+                    <a class="boton" href="#contacto" id="whatsapp">
+                        Contactar por WhatsApp
+                    </a>
+                    <p aria-live="polite" id="aviso-contacto">
+                    </p>
+                </div>
+                <iframe loading="lazy" src="https://maps.google.com/maps?q=Universidad%20de%20Ciencias%20y%20Humanidades%20Los%20Olivos%20Lima%20Peru&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Ubicación de la UCH">
+                </iframe>
+            </section>
+        </main>
+        <footer>
+            <strong>
+                VISTE DEPORTE
+            </strong>
+            <p>
+                Tu estilo, tu ritmo, tu movimiento.
+            </p>
+           
+        </footer>
+        <dialog id="modal-sesion">
+            <form id="form-sesion">
+                <button aria-label="Cerrar" class="cerrar" type="button">
+                    ×
+                </button>
+                <h2>
+                    Iniciar sesión
+                </h2>
+                <label>
+                    Usuario
+                    <input autocomplete="username" id="usuario" required=""/>
+                </label>
+                <label>
+                    Clave
+                    <input autocomplete="current-password" id="clave" required="" type="password"/>
+                </label>
+                <p id="error" role="alert">
+                </p>
+                <button class="boton" type="submit">
+                    Ingresar
+                </button>
+            </form>
+        </dialog>
+        <dialog id="modal-carrito">
+            <button aria-label="Cerrar" class="cerrar">
+                ×
+            </button>
+            <h2>
+                Tu carrito
+            </h2>
+            <div id="lista-carrito">
+            </div>
+            <h3 id="total">
+            </h3>
+            <button class="boton" id="pedido">
+                Solicitar pedido por WhatsApp
+            </button>
+        </dialog>
+        <div id="notificacion" role="status">
+        </div>
+    </body>
+</html>
